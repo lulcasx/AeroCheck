@@ -4,12 +4,13 @@ import 'frota.dart';
 import 'mapa.dart';
 import 'tarefa.dart';
 import 'perfil.dart';
+import 'login.dart';
 
 // Método principal que roda o app
 void main() {
   runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: Inicio(),
+    home: LoginPage(),
   ));
 }
 
@@ -25,7 +26,6 @@ class _InicioState extends State<Inicio> {
   // Lista conectando as classes que estão nos outros arquivos
   final List<Widget> _telas = [
     TelaFrota(),
-    TelaMapa(),
     TelaTarefa(),
     TelaPerfil()
   ];
@@ -48,19 +48,7 @@ class _InicioState extends State<Inicio> {
       body: _telas[_indiceAtual],
 
       // O menu de navegação inferior
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _indiceAtual,
-        unselectedItemColor: Colors.grey,
-        selectedItemColor: Colors.orange[800],
-        type: BottomNavigationBarType.fixed, // Necessário quando tem mais de 3 itens
-        onTap: onTabTapped,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.flight), label: "Frota"),
-          BottomNavigationBarItem(icon: Icon(Icons.map), label: "Mapa"),
-          BottomNavigationBarItem(icon: Icon(Icons.checklist), label: "Tarefa"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Perfil"),
-        ],
-      ),
+      //
     );
   }
 }
